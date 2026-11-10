@@ -14,8 +14,6 @@ namespace CoffeeNChill.Gateway
 
             // Configure the HTTP request pipeline.
 
-            app.UseHttpsRedirection();
-
             app.UseAuthorization();
 
 
