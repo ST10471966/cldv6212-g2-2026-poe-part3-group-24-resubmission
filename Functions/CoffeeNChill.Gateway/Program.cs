@@ -1,5 +1,6 @@
-using System.Reflection;
+using CoffeeNChill.Gateway.Middleware;
 using Microsoft.OpenApi;
+using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +20,8 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 var app = builder.Build();
+
+app.UseMiddleware<GlobalExceptionMiddleware>();
 
 // Deliberately NOT inside an IsDevelopment() check: the live VPS demo needs Swagger too
 app.UseSwagger();
