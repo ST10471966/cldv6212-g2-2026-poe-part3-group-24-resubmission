@@ -1,58 +1,31 @@
-using Microsoft.OpenApi;
 using System.Reflection;
+using Microsoft.OpenApi;
 
-namespace CoffeeNChill.Gateway
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddControllers();
+builder.Services.AddSwaggerGen(options =>
 {
-    public class Program
+    options.SwaggerDoc("v1", new OpenApiInfo
     {
-        public static void Main(string[] args)
-        {
-            var builder = WebApplication.CreateBuilder(args);
+        Title = "CoffeeNChill API Gateway",
+        Version = "v1",
+        Description = "Secure unified gateway for the CoffeeNChill canteen: menu, orders and staff documents."
+    });
 
-            /using System.Reflection;
-            using Microsoft.OpenApi;
+    // Pulls the /// comments from the controllers into Swagger
+    var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
+    options.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, xmlFile));
+});
 
-            var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
 
-            builder.Services.AddControllers();
-            builder.Services.AddSwaggerGen(options =>
-            {
-                options.SwaggerDoc("v1", new OpenApiInfo
-                {
-                    Title = "CoffeeNChill API Gateway",
-                    Version = "v1",
-                    Description = "Secure unified gateway for the CoffeeNChill canteen: menu, orders and staff documents."
-                });
+// Deliberately NOT inside an IsDevelopment() check: the live VPS demo needs Swagger too
+app.UseSwagger();
+app.UseSwaggerUI(options =>
+{
+    options.SwaggerEndpoint("/swagger/v1/swagger.json", "CoffeeNChill API v1");
+});
 
-                // Pulls the /// comments from the controllers into Swagger
-                var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
-                options.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, xmlFile));
-            });
-
-            var app = builder.Build();
-
-            // Deliberately NOT inside an IsDevelopment() check: the live VPS demo needs Swagger too
-            app.UseSwagger();
-            app.UseSwaggerUI(options =>
-            {
-                options.SwaggerEndpoint("/swagger/v1/swagger.json", "CoffeeNChill API v1");
-            });
-
-            app.MapControllers();
-            app.Run();/ Add services to the container.
-
-            builder.Services.AddControllers();
-
-            var app = builder.Build();
-
-            // Configure the HTTP request pipeline.
-
-            app.UseAuthorization();
-
-
-            app.MapControllers();
-
-            app.Run();
-        }
-    }
-}
+app.MapControllers();
+app.Run();
