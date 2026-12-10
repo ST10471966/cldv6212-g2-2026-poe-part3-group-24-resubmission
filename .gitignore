@@ -4,7 +4,14 @@ obj/
 *.user
 .env
 appsettings.Development.json
+<<<<<<< HEAD
+Your local content
+=======
+GitHub content
+>>>>>>> origin/main
 
 Tokens.txt
 *.token.txt
 TestResults/
+=======
+>>>>>>> df97947862cd6e3b92ae108436c939d173690aba

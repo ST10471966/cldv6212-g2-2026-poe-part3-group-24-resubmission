@@ -22,7 +22,10 @@ CLDV6212 Portfolio of Evidence (PoE): Parts 1, 2 and 3.
 - [Testing](#testing)
 - [Troubleshooting](#troubleshooting)
 - [Project Structure](#project-structure)
+<<<<<<< HEAD
 - [CI/CD Pipeline](#cicd-pipeline)
+=======
+>>>>>>> df97947862cd6e3b92ae108436c939d173690aba
 - [Git Workflow](#git-workflow)
 - [Video Demonstrations](#video-demonstrations)
 - [Contributions](#contributions)
@@ -56,7 +59,11 @@ CoffeeNChill is a campus canteen that used to run on chalkboard menus, handwritt
 | Tatenda Ndoro | ST10471966 |
 | Njabulo Twala | [ST10478573](https://github.com/ST10478573myemeris) |
 
+<<<<<<< HEAD
 **Part 3 video:** **TODO: add unlisted YouTube link**
+=======
+https://youtu.be/7EzFE2_gmIQ?si=L9JxD0pEJQTnyDGc
+>>>>>>> df97947862cd6e3b92ae108436c939d173690aba
 
 See [Contributions](#contributions) for who built what.
 
@@ -224,6 +231,7 @@ On first use the gateway creates the `Users` table, the `Orders` table and the `
 The production stack runs from the same `docker-compose.yml`, using the published images from Docker Hub.
 
 1. **Provision** a Linux VPS and open **TCP 5000** (public) and **TCP 22** (SSH) in its firewall. **TODO: add provider and OS.**
+<<<<<<< HEAD
 2. **Install Docker Engine and the Docker Compose plugin** on the server:
    ```bash
    curl -fsSL https://get.docker.com | sudo sh
@@ -235,6 +243,10 @@ The production stack runs from the same `docker-compose.yml`, using the publishe
    ssh <user>@<vps-ip> "mkdir -p ~/coffeenchill"
    scp docker-compose.yml .env.example <user>@<vps-ip>:~/coffeenchill/
    ```
+=======
+2. **Install Docker Engine and the Docker Compose plugin** on the server.
+3. **Copy** `docker-compose.yml` to the server and create a `.env` file next to it (see `.env.example`).
+>>>>>>> df97947862cd6e3b92ae108436c939d173690aba
 4. **Pull and start** the stack:
    ```bash
    docker compose pull
@@ -252,7 +264,11 @@ The deployment uses plain HTTP on port 5000, as specified in the brief. In a lon
 | Image | Purpose | Link |
 |---|---|---|
 | `tatsndoroemeris/coffeenchill-functions:v2.0` | Functions app (Parts 1 + 2). Used by Docker Compose. | [Docker Hub](https://hub.docker.com/r/tatsndoroemeris/coffeenchill-functions) |
+<<<<<<< HEAD
 | `tatsndoroemeris/coffeenchill-gateway:v3.0` | ASP.NET Core gateway (Part 3). Used by Docker Compose. CI/CD also pushes `v3.<run>` and `latest`. | [Docker Hub](https://hub.docker.com/r/tatsndoroemeris/coffeenchill-gateway) |
+=======
+| `<dockerhub-user>/coffeenchill-gateway:v3.0` | ASP.NET Core gateway (Part 3). Used by Docker Compose. | **TODO: add Docker Hub link** |
+>>>>>>> df97947862cd6e3b92ae108436c939d173690aba
 | `coffeenchill-functions:v1.0` | Part 1 Functions app image | **TODO: add Docker Hub link** |
 | `coffeenchill-azurite:v1.0` | Part 1 Azurite image | **TODO: add Docker Hub link** |
 
@@ -444,7 +460,11 @@ Open `/swagger`, register a Customer and a Staff user, log in, click **Authorize
 
 ### Postman
 
+<<<<<<< HEAD
 The updated collection and environments are in **`Postman/`**.
+=======
+The updated collection and environments are in **`docs/postman/`**.
+>>>>>>> df97947862cd6e3b92ae108436c939d173690aba
 
 1. Import `CoffeeNChill_Gateway.postman_collection.json` and one environment (`Local` or `VPS`).
 2. In the environment, set `baseUrl` (for the VPS, the public URL) and `staffCode` (the registration code from the server's `.env`).
@@ -479,6 +499,7 @@ Connect Storage Explorer to the local emulator (`devstoreaccount1`). The tables,
 
 | Screenshot | Shows |
 |---|---|
+<<<<<<< HEAD
 All evidence is in `Imgs/Swagger/`, grouped by area.
 
 | Folder / file | Shows |
@@ -488,6 +509,13 @@ All evidence is in `Imgs/Swagger/`, grouped by area.
 | `Authentication Response/Jwt customer payload breakdown.png` | A decoded token showing the name, email and role claims and the expiry |
 | `Menu/`, `Orders/`, `Documents/` | Public vs protected calls: 200/201/204 with the right role, 401 without a token, 403 for a Customer |
 | `Exception handling/` | The standard `400` and `502` error bodies |
+=======
+| `docs/screenshots/swagger-overview.png` | Swagger UI with summaries, response schemas and padlocks on protected endpoints only |
+| `docs/screenshots/users-table-bcrypt.png` | The `Users` table with BCrypt password hashes |
+| `docs/screenshots/jwt-decoded.png` | A decoded token showing the name, email and role claims and the expiry |
+| `docs/screenshots/postman-runner-summary.png` | The full Postman run against the gateway |
+| `docs/screenshots/error-502.png` | The standard `502` response when the Functions app is stopped |
+>>>>>>> df97947862cd6e3b92ae108436c939d173690aba
 
 ## Troubleshooting
 
@@ -515,11 +543,25 @@ All evidence is in `Imgs/Swagger/`, grouped by area.
 ├── docker-compose.yml                      Azurite + Functions + Gateway (Part 3)
 ├── .env.example                            Template for secrets (copy to .env)
 ├── .gitignore
+<<<<<<< HEAD
 ├── CoffeeNChill.slnx                       Solution: gateway + tests
 ├── .github/workflows/deploy.yml            CI/CD: test, build, push to Docker Hub, deploy to VPS
 ├── Postman/                                Postman collection and Local / VPS environments
 ├── Imgs/Swagger/                           Evidence screenshots
 ├── CoffeeNChill.Gateway.Tests/             xUnit tests (JWT claims, BCrypt, DTO validation)
+=======
+├── docs/
+│   ├── postman/                            Postman collection and environments
+│   └── screenshots/                        Evidence screenshots
+├── CoffeeNChill/                           Part 1 + 2 solution folder
+│   └── CoffeeNChill/                       Azure Functions project (unchanged in Part 3)
+│       ├── Models/
+│       ├── (menu, document and order functions)
+│       ├── Program.cs
+│       ├── host.json
+│       ├── Dockerfile
+│       └── .dockerignore
+>>>>>>> df97947862cd6e3b92ae108436c939d173690aba
 └── CoffeeNChill.Gateway/                   ASP.NET Core gateway (Part 3)
     ├── Controllers/
     │   ├── AuthController.cs               register, login, me
@@ -550,6 +592,7 @@ All evidence is in `Imgs/Swagger/`, grouped by area.
 
 `.env` and the User Secrets file are git-ignored and must be created locally (see [Configuration](#configuration)).
 
+<<<<<<< HEAD
 ## CI/CD Pipeline
 
 `.github/workflows/deploy.yml` runs on every push to `main` (and manually from the Actions tab):
@@ -564,6 +607,8 @@ Repository secrets required: `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN` (a Docker H
 
 Run the tests locally with `dotnet test CoffeeNChill.slnx`.
 
+=======
+>>>>>>> df97947862cd6e3b92ae108436c939d173690aba
 ## Git Workflow
 
 - Work is done on **feature branches** (for example `feature/gateway-auth`, `feature/gateway-controllers`, `feature/vps-deployment`) and merged into `main` through pull requests using **merge commits**, so each member's commit history is preserved.
@@ -580,8 +625,11 @@ Run the tests locally with `dotnet test CoffeeNChill.slnx`.
 | Part 2 | **TODO: add unlisted YouTube link** |
 | Part 3 | **TODO: add unlisted YouTube link** |
 
+<<<<<<< HEAD
 The Part 1 and Part 2 Functions source and Dockerfile live in the Part 1 and Part 2 repositories; Part 3 uses the published `coffeenchill-functions:v2.0` image unchanged.
 
+=======
+>>>>>>> df97947862cd6e3b92ae108436c939d173690aba
 The Part 3 video shows the live VPS deployment, Swagger UI testing, JWT authentication and role-based access (public versus protected endpoints), and a full Postman run against the live server.
 
 ## Contributions
@@ -611,7 +659,10 @@ The Part 3 video shows the live VPS deployment, Swagger UI testing, JWT authenti
 - Built the `Users` table storage, BCrypt registration, login with JWT issuing, and role-based authorization (Admin, Staff, Customer)
 - Wrote the gateway `Dockerfile` and updated `docker-compose.yml`
 - Built the Part 3 Postman collection and environments, and wrote this README
+<<<<<<< HEAD
 - Added the xUnit test project and the GitHub Actions CI/CD workflow
+=======
+>>>>>>> df97947862cd6e3b92ae108436c939d173690aba
 
 ### Njabulo Twala (ST10478573)
 
@@ -625,4 +676,8 @@ The Part 3 video shows the live VPS deployment, Swagger UI testing, JWT authenti
 
 **Part 3**
 - **TODO: confirm and complete.** Planned: provisioned the Linux VPS, installed Docker and Docker Compose, deployed the stack from Docker Hub images, and set up the public URL
+<<<<<<< HEAD
 - **TODO: confirm who set up the CI/CD secrets and verified the first automated deploy**
+=======
+- **TODO (optional bonus): CI/CD pipeline, if completed**
+>>>>>>> df97947862cd6e3b92ae108436c939d173690aba
