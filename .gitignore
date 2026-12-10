@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+.env
+appsettings.Development.json
+
+Tokens.txt
+*.token.txt
+TestResults/
