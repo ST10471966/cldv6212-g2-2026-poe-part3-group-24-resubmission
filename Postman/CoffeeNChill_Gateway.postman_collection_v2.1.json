@@ -1,9 +1,10 @@
 {
   "info": {
-    "_postman_id": "db19be6c-c8d6-4074-8ea8-d7b8e8133d10",
+    "_postman_id": "e38fdfb1-d131-42ac-8b2b-6b708b080b26",
     "name": "CoffeeNChill Gateway - Part 3",
     "description": "End-to-end tests for the CoffeeNChill unified gateway (ASP.NET Core, JWT, RBAC).\n\nSETUP\n1. Import this collection and one environment (Local or VPS).\n2. In the environment, set staffCode to your STAFF_REGISTRATION_CODE and baseUrl to the target.\n3. Select the environment, open the Collection Runner and run the folders in order (1 to 5).\n4. Before running 4. Documents, select a file on the Upload request.\n\nTOKEN FLOW\nLogin requests store JWTs in collection variables: token / staffToken, customerToken, adminToken. Protected requests send them as Bearer {{token}}.\n\nRE-RUNS\nRegistration accepts 201 or 409 so the collection can be run repeatedly. Menu and document folders clean up after themselves.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57346855"
   },
   "item": [
     {
@@ -24,6 +25,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -34,11 +38,9 @@
               "path": [
                 "health"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             }
-          }
+          },
+          "response": []
         }
       ]
     },
@@ -67,6 +69,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
             "header": [
               {
@@ -74,6 +79,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{password}}\",\n  \"fullName\": \"Test Customer\",\n  \"role\": \"Customer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/auth/register",
               "host": [
@@ -84,20 +98,9 @@
                 "auth",
                 "register"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{password}}\",\n  \"fullName\": \"Test Customer\",\n  \"role\": \"Customer\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Register Staff WITHOUT code (403)",
@@ -119,6 +122,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
             "header": [
               {
@@ -126,6 +132,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{staffEmail}}\",\n  \"password\": \"{{password}}\",\n  \"fullName\": \"Test Staff\",\n  \"role\": \"Staff\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/auth/register",
               "host": [
@@ -137,20 +152,9 @@
                 "register"
               ]
             },
-            "description": "Staff and Admin signup needs a registration code. Proves privileged roles cannot be self-assigned.",
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{staffEmail}}\",\n  \"password\": \"{{password}}\",\n  \"fullName\": \"Test Staff\",\n  \"role\": \"Staff\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
+            "description": "Staff and Admin signup needs a registration code. Proves privileged roles cannot be self-assigned."
+          },
+          "response": []
         },
         {
           "name": "Register Staff with code (201 first run, 409 on re-runs)",
@@ -166,6 +170,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
             "header": [
               {
@@ -173,6 +180,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{staffEmail}}\",\n  \"password\": \"{{password}}\",\n  \"fullName\": \"Test Staff\",\n  \"role\": \"Staff\",\n  \"registrationCode\": \"{{staffCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/auth/register",
               "host": [
@@ -183,20 +199,9 @@
                 "auth",
                 "register"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{staffEmail}}\",\n  \"password\": \"{{password}}\",\n  \"fullName\": \"Test Staff\",\n  \"role\": \"Staff\",\n  \"registrationCode\": \"{{staffCode}}\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Register Admin with code (201 first run, 409 on re-runs)",
@@ -212,6 +217,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
             "header": [
               {
@@ -219,6 +227,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{password}}\",\n  \"fullName\": \"Test Admin\",\n  \"role\": \"Admin\",\n  \"registrationCode\": \"{{staffCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/auth/register",
               "host": [
@@ -229,20 +246,9 @@
                 "auth",
                 "register"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{password}}\",\n  \"fullName\": \"Test Admin\",\n  \"role\": \"Admin\",\n  \"registrationCode\": \"{{staffCode}}\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Register invalid email and short password (400)",
@@ -265,6 +271,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
             "header": [
               {
@@ -272,6 +281,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"abc\",\n  \"password\": \"123\",\n  \"fullName\": \"X\",\n  \"role\": \"Customer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/auth/register",
               "host": [
@@ -282,20 +300,9 @@
                 "auth",
                 "register"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"abc\",\n  \"password\": \"123\",\n  \"fullName\": \"X\",\n  \"role\": \"Customer\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Register duplicate Customer (409)",
@@ -317,6 +324,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
             "header": [
               {
@@ -324,6 +334,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{password}}\",\n  \"fullName\": \"Test Customer\",\n  \"role\": \"Customer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/auth/register",
               "host": [
@@ -335,20 +354,9 @@
                 "register"
               ]
             },
-            "description": "Runs after the first registration, so it always conflicts.",
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{password}}\",\n  \"fullName\": \"Test Customer\",\n  \"role\": \"Customer\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
+            "description": "Runs after the first registration, so it always conflicts."
+          },
+          "response": []
         },
         {
           "name": "Login with wrong password (401)",
@@ -370,6 +378,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
             "header": [
               {
@@ -377,6 +388,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"WrongPassword1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/auth/login",
               "host": [
@@ -387,20 +407,9 @@
                 "auth",
                 "login"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"WrongPassword1!\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Login Customer (200, saves customerToken)",
@@ -423,6 +432,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
             "header": [
               {
@@ -430,6 +442,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/auth/login",
               "host": [
@@ -440,20 +461,9 @@
                 "auth",
                 "login"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{password}}\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Login Staff (200, saves token and staffToken)",
@@ -478,6 +488,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
             "header": [
               {
@@ -485,6 +498,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{staffEmail}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/auth/login",
               "host": [
@@ -495,20 +517,9 @@
                 "auth",
                 "login"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{staffEmail}}\",\n  \"password\": \"{{password}}\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Login Admin (200, saves adminToken)",
@@ -527,6 +538,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
             "header": [
               {
@@ -534,6 +548,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/auth/login",
               "host": [
@@ -544,20 +567,9 @@
                 "auth",
                 "login"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{password}}\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Who am I - Staff token (200)",
@@ -578,6 +590,16 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -590,18 +612,9 @@
                 "auth",
                 "me"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Who am I - no token (401)",
@@ -623,6 +636,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -635,11 +651,9 @@
                 "auth",
                 "me"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Who am I - tampered token (401)",
@@ -670,6 +684,16 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{badToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -683,18 +707,9 @@
                 "me"
               ]
             },
-            "description": "Signature no longer matches, so the token is rejected.",
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{badToken}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
+            "description": "Signature no longer matches, so the token is rejected."
+          },
+          "response": []
         }
       ],
       "description": "Registration rules, BCrypt-backed login and JWT issuing."
@@ -717,6 +732,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -728,11 +746,9 @@
                 "api",
                 "menu"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Create menu item - no token (401)",
@@ -754,6 +770,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
             "header": [
               {
@@ -761,6 +780,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"Hot Drinks\",\n  \"sku\": \"HD-001\",\n  \"name\": \"Cappuccino\",\n  \"description\": \"Double shot with steamed milk\",\n  \"price\": 35.5,\n  \"isAvailable\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/menu",
               "host": [
@@ -770,20 +798,9 @@
                 "api",
                 "menu"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"category\": \"Hot Drinks\",\n  \"sku\": \"HD-001\",\n  \"name\": \"Cappuccino\",\n  \"description\": \"Double shot with steamed milk\",\n  \"price\": 35.5,\n  \"isAvailable\": true\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Create menu item - Customer token (403)",
@@ -805,23 +822,6 @@
             }
           ],
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/menu",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "menu"
-              ]
-            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -832,6 +832,13 @@
                 }
               ]
             },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"category\": \"Hot Drinks\",\n  \"sku\": \"HD-001\",\n  \"name\": \"Cappuccino\",\n  \"description\": \"Double shot with steamed milk\",\n  \"price\": 35.5,\n  \"isAvailable\": true\n}",
@@ -840,8 +847,19 @@
                   "language": "json"
                 }
               }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/menu",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "menu"
+              ]
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Create menu item - Staff (201)",
@@ -863,23 +881,6 @@
             }
           ],
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/menu",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "menu"
-              ]
-            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -890,6 +891,13 @@
                 }
               ]
             },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"category\": \"Hot Drinks\",\n  \"sku\": \"HD-001\",\n  \"name\": \"Cappuccino\",\n  \"description\": \"Double shot with steamed milk\",\n  \"price\": 35.5,\n  \"isAvailable\": true\n}",
@@ -898,8 +906,19 @@
                   "language": "json"
                 }
               }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/menu",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "menu"
+              ]
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Create duplicate menu item (409)",
@@ -921,23 +940,6 @@
             }
           ],
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/menu",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "menu"
-              ]
-            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -948,6 +950,13 @@
                 }
               ]
             },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"category\": \"Hot Drinks\",\n  \"sku\": \"HD-001\",\n  \"name\": \"Cappuccino\",\n  \"description\": \"Duplicate\",\n  \"price\": 35.5,\n  \"isAvailable\": true\n}",
@@ -956,8 +965,19 @@
                   "language": "json"
                 }
               }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/menu",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "menu"
+              ]
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Create menu item invalid price (400)",
@@ -979,23 +999,6 @@
             }
           ],
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/menu",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "menu"
-              ]
-            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1006,6 +1009,13 @@
                 }
               ]
             },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"category\": \"Hot Drinks\",\n  \"sku\": \"HD-BAD\",\n  \"name\": \"Free Coffee\",\n  \"price\": 0\n}",
@@ -1014,8 +1024,19 @@
                   "language": "json"
                 }
               }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/menu",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "menu"
+              ]
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Get menu by category (200)",
@@ -1034,6 +1055,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -1047,11 +1071,9 @@
                 "category",
                 "Hot%20Drinks"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Update price - Staff (200)",
@@ -1068,6 +1090,16 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "PUT",
             "header": [
               {
@@ -1075,6 +1107,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 38\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/menu/Hot%20Drinks/HD-001",
               "host": [
@@ -1086,27 +1127,9 @@
                 "Hot%20Drinks",
                 "HD-001"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"price\": 38\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Update with empty body (400)",
@@ -1128,6 +1151,16 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "PUT",
             "header": [
               {
@@ -1135,6 +1168,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/menu/Hot%20Drinks/HD-001",
               "host": [
@@ -1146,27 +1188,9 @@
                 "Hot%20Drinks",
                 "HD-001"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Update unknown item (404)",
@@ -1188,6 +1212,16 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "PUT",
             "header": [
               {
@@ -1195,6 +1229,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/menu/Hot%20Drinks/NOPE",
               "host": [
@@ -1206,27 +1249,9 @@
                 "Hot%20Drinks",
                 "NOPE"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"price\": 10\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Update - Customer token (403)",
@@ -1248,6 +1273,16 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "PUT",
             "header": [
               {
@@ -1255,6 +1290,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/menu/Hot%20Drinks/HD-001",
               "host": [
@@ -1266,27 +1310,9 @@
                 "Hot%20Drinks",
                 "HD-001"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{customerToken}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"price\": 1\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Delete menu item - Staff (204)",
@@ -1302,6 +1328,16 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "DELETE",
             "header": [],
             "url": {
@@ -1316,18 +1352,9 @@
                 "HD-001"
               ]
             },
-            "description": "Runs last in this folder so the whole folder can be re-run.",
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
+            "description": "Runs last in this folder so the whole folder can be re-run."
+          },
+          "response": []
         },
         {
           "name": "Delete menu item again (404)",
@@ -1349,6 +1376,16 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "DELETE",
             "header": [],
             "url": {
@@ -1362,18 +1399,9 @@
                 "Hot%20Drinks",
                 "HD-001"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
             }
-          }
+          },
+          "response": []
         }
       ],
       "description": "Public read, Admin/Staff-only writes."
@@ -1401,6 +1429,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
             "header": [
               {
@@ -1408,6 +1439,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Thandi\",\n  \"selectedItemSKUs\": [\n    \"HD-001\",\n    \"HD-002\"\n  ],\n  \"totalPrice\": 73.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/orders/queue",
               "host": [
@@ -1418,20 +1458,9 @@
                 "orders",
                 "queue"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"customerName\": \"Thandi\",\n  \"selectedItemSKUs\": [\n    \"HD-001\",\n    \"HD-002\"\n  ],\n  \"totalPrice\": 73.5\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Place order with zero price (400)",
@@ -1453,6 +1482,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
             "header": [
               {
@@ -1460,6 +1492,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Thandi\",\n  \"selectedItemSKUs\": [\n    \"HD-001\"\n  ],\n  \"totalPrice\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/orders/queue",
               "host": [
@@ -1470,20 +1511,9 @@
                 "orders",
                 "queue"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"customerName\": \"Thandi\",\n  \"selectedItemSKUs\": [\n    \"HD-001\"\n  ],\n  \"totalPrice\": 0\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Place order with no items (400)",
@@ -1505,6 +1535,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
             "header": [
               {
@@ -1512,6 +1545,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Thandi\",\n  \"selectedItemSKUs\": [],\n  \"totalPrice\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/orders/queue",
               "host": [
@@ -1522,20 +1564,9 @@
                 "orders",
                 "queue"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"customerName\": \"Thandi\",\n  \"selectedItemSKUs\": [],\n  \"totalPrice\": 20\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Get order after processing (200)",
@@ -1569,6 +1600,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -1582,11 +1616,9 @@
                 "{{orderId}}"
               ]
             },
-            "description": "Waits {{orderWaitMs}} ms first. The queue trigger can be slow to wake on an idle queue.",
-            "auth": {
-              "type": "noauth"
-            }
-          }
+            "description": "Waits {{orderWaitMs}} ms first. The queue trigger can be slow to wake on an idle queue."
+          },
+          "response": []
         },
         {
           "name": "Get unknown order (404)",
@@ -1608,6 +1640,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -1620,11 +1655,9 @@
                 "orders",
                 "FAKE-ORDER"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Override status - no token (401)",
@@ -1646,6 +1679,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "PUT",
             "header": [
               {
@@ -1653,6 +1689,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{orderId}}\",\n  \"status\": \"Ready\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/orders/status",
               "host": [
@@ -1663,20 +1708,9 @@
                 "orders",
                 "status"
               ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"orderId\": \"{{orderId}}\",\n  \"status\": \"Ready\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Override status - Customer token (403)",
@@ -1698,24 +1732,6 @@
             }
           ],
           "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/orders/status",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "status"
-              ]
-            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1726,6 +1742,13 @@
                 }
               ]
             },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"orderId\": \"{{orderId}}\",\n  \"status\": \"Ready\"\n}",
@@ -1734,8 +1757,20 @@
                   "language": "json"
                 }
               }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "status"
+              ]
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Override status - Staff (200)",
@@ -1752,24 +1787,6 @@
             }
           ],
           "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/orders/status",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "status"
-              ]
-            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1780,6 +1797,13 @@
                 }
               ]
             },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"orderId\": \"{{orderId}}\",\n  \"status\": \"Ready\"\n}",
@@ -1788,8 +1812,20 @@
                   "language": "json"
                 }
               }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "status"
+              ]
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Confirm override took effect (200, Ready)",
@@ -1806,6 +1842,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -1818,11 +1857,9 @@
                 "orders",
                 "{{orderId}}"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Override status invalid value (400)",
@@ -1844,24 +1881,6 @@
             }
           ],
           "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/orders/status",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "status"
-              ]
-            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1872,6 +1891,13 @@
                 }
               ]
             },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"orderId\": \"{{orderId}}\",\n  \"status\": \"Cooking\"\n}",
@@ -1880,8 +1906,20 @@
                   "language": "json"
                 }
               }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "status"
+              ]
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Override status unknown order (404)",
@@ -1903,24 +1941,6 @@
             }
           ],
           "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/orders/status",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "status"
-              ]
-            },
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -1931,6 +1951,13 @@
                 }
               ]
             },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"orderId\": \"FAKE-ORDER\",\n  \"status\": \"Ready\"\n}",
@@ -1939,8 +1966,20 @@
                   "language": "json"
                 }
               }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "status"
+              ]
             }
-          }
+          },
+          "response": []
         }
       ],
       "description": "Queue placement, tracking and staff status override. Takes about a minute because of the processing wait."
@@ -1968,6 +2007,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -1979,11 +2021,9 @@
                 "api",
                 "documents"
               ]
-            },
-            "auth": {
-              "type": "noauth"
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "List documents - Customer token (403)",
@@ -2005,6 +2045,16 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -2016,18 +2066,9 @@
                 "api",
                 "documents"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{customerToken}}",
-                  "type": "string"
-                }
-              ]
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Upload document - Staff (201)",
@@ -2035,30 +2076,19 @@
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
                   "const j = pm.response.json();",
                   "pm.test(\"File name returned\", function () { pm.expect(j.fileName).to.be.a(\"string\").and.not.empty; });",
                   "pm.collectionVariables.set(\"docName\", j.fileName);"
-                ]
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
               }
             }
           ],
           "request": {
-            "method": "POST",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/documents",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "documents"
-              ]
-            },
-            "description": "IMPORTANT: click 'Select Files' on the File field and choose a small PDF or text file before sending. Postman cannot store the file inside the collection.",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -2069,17 +2099,31 @@
                 }
               ]
             },
+            "method": "POST",
+            "header": [],
             "body": {
               "mode": "formdata",
               "formdata": [
                 {
                   "key": "File",
                   "type": "file",
-                  "src": []
+                  "src": "test-menu.txt"
                 }
               ]
-            }
-          }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/documents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "documents"
+              ]
+            },
+            "description": "IMPORTANT: click 'Select Files' on the File field and choose a small PDF or text file before sending. Postman cannot store the file inside the collection."
+          },
+          "response": []
         },
         {
           "name": "List documents - Staff (200, contains upload)",
@@ -2099,6 +2143,16 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -2110,18 +2164,9 @@
                 "api",
                 "documents"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Download document - Staff (200)",
@@ -2140,6 +2185,16 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -2152,18 +2207,9 @@
                 "documents",
                 "{{docName}}"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Delete document - Staff (204)",
@@ -2179,6 +2225,16 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "DELETE",
             "header": [],
             "url": {
@@ -2191,18 +2247,9 @@
                 "documents",
                 "{{docName}}"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Delete document again (404)",
@@ -2224,6 +2271,16 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "DELETE",
             "header": [],
             "url": {
@@ -2236,18 +2293,9 @@
                 "documents",
                 "{{docName}}"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
             }
-          }
+          },
+          "response": []
         },
         {
           "name": "Download deleted document (404)",
@@ -2269,6 +2317,16 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -2281,18 +2339,9 @@
                 "documents",
                 "{{docName}}"
               ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
             }
-          }
+          },
+          "response": []
         }
       ],
       "description": "Select a file on the Upload request before running."
@@ -2320,6 +2369,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
             "header": [
               {
@@ -2327,6 +2379,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"a@b.com\", \"password\": ",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/auth/login",
               "host": [
@@ -2338,20 +2399,9 @@
                 "login"
               ]
             },
-            "description": "Sends deliberately broken JSON.",
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\"email\": \"a@b.com\", \"password\": ",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
+            "description": "Sends deliberately broken JSON."
+          },
+          "response": []
         }
       ]
     },
@@ -2379,6 +2429,9 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -2391,18 +2444,13 @@
                 "menu"
               ]
             },
-            "description": "MANUAL ONLY. Run `docker compose stop functions` first, send this, then `docker compose start functions`. Demonstrates the global exception middleware. Excluded from normal runs.",
-            "auth": {
-              "type": "noauth"
-            }
-          }
+            "description": "MANUAL ONLY. Run `docker compose stop functions` first, send this, then `docker compose start functions`. Demonstrates the global exception middleware. Excluded from normal runs."
+          },
+          "response": []
         }
       ]
     }
   ],
-  "auth": {
-    "type": "noauth"
-  },
   "event": [
     {
       "listen": "test",
