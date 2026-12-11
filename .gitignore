@@ -5,10 +5,6 @@ obj/
 .env
 appsettings.Development.json
 <<<<<<< HEAD
-Your local content
-=======
-GitHub content
->>>>>>> origin/main
 
 Tokens.txt
 *.token.txt

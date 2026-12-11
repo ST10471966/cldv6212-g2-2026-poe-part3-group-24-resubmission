@@ -1,11 +1,13 @@
 namespace CoffeeNChill.Gateway.DTOs;
 
 /// <summary>A new order. OrderId is optional; the gateway generates one when omitted.</summary>
-public record PlaceOrderRequestDto(
-    [property: StringLength(50), RegularExpression(@"^[^/\\#?]*$", ErrorMessage = "OrderId cannot contain / \\ # ?")] string? OrderId,
-    [property: Required, StringLength(100)] string CustomerName,
-    [property: Required, MinLength(1)] List<string> SelectedItemSKUs,
-    [property: Range(0.01, 100000)] decimal TotalPrice);
+public class PlaceOrderRequestDto
+{
+    [StringLength(50), RegularExpression(@"^[^/\\#?]*$", ErrorMessage = "OrderId cannot contain / \\ # ?")] public string? OrderId { get; init; }
+    [Required, StringLength(100)] public string CustomerName { get; init; } = string.Empty;
+    [Required, MinLength(1)] public List<string> SelectedItemSKUs { get; init; } = new();
+    [Range(0.01, 100000)] public decimal TotalPrice { get; init; }
+}
 
 public record PlaceOrderResponseDto(string Message, string OrderId, string Status, DateTimeOffset? OrderTimestamp);
 
@@ -18,8 +20,10 @@ public record OrderDto(
     DateTimeOffset OrderTimestamp,
     string Status);
 
-public record UpdateOrderStatusRequestDto(
-    [property: Required, StringLength(50)] string OrderId,
-    [property: Required, RegularExpression("^(Received|Preparing|Ready|Collected)$", ErrorMessage = "Status must be Received, Preparing, Ready or Collected.")] string Status);
+public class UpdateOrderStatusRequestDto
+{
+    [Required, StringLength(50)] public string OrderId { get; init; } = string.Empty;
+    [Required, RegularExpression("^(Received|Preparing|Ready|Collected)$", ErrorMessage = "Status must be Received, Preparing, Ready or Collected.")] public string Status { get; init; } = string.Empty;
+}
 
 public record OrderStatusDto(string OrderId, string Status);

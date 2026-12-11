@@ -11,27 +11,36 @@ public class DtoValidationTests
 
     [Fact]
     public void Register_ValidCustomer_Passes() =>
-        Assert.True(IsValid(new RegisterRequestDto("customer@coffeenchill.ac.za", "Password123!", "Test Customer", "Customer")));
+        Assert.True(IsValid(new RegisterRequestDto
+        {
+            Email = "customer@coffeenchill.ac.za", Password = "Password123!", FullName = "Test Customer", Role = "Customer"
+        }));
 
     [Theory]
     [InlineData("not-an-email", "Password123!", "Test", "Customer")]   // bad email
     [InlineData("a@b.co", "short", "Test", "Customer")]                // password under 8 chars
     [InlineData("a@b.co", "Password123!", "Test", "SuperUser")]        // unknown role
     public void Register_InvalidInput_Fails(string email, string password, string name, string role) =>
-        Assert.False(IsValid(new RegisterRequestDto(email, password, name, role)));
+        Assert.False(IsValid(new RegisterRequestDto { Email = email, Password = password, FullName = name, Role = role }));
 
     [Theory]
     [InlineData("Received", true)]
     [InlineData("Collected", true)]
     [InlineData("Cancelled", false)]
     public void OrderStatus_OnlyLifecycleValuesAllowed(string status, bool expected) =>
-        Assert.Equal(expected, IsValid(new UpdateOrderStatusRequestDto("ORD-1", status)));
+        Assert.Equal(expected, IsValid(new UpdateOrderStatusRequestDto { OrderId = "ORD-1", Status = status }));
 
     [Fact]
     public void PlaceOrder_NegativeTotal_Fails() =>
-        Assert.False(IsValid(new PlaceOrderRequestDto(null, "Thandi", new List<string> { "HD-001" }, -5m)));
+        Assert.False(IsValid(new PlaceOrderRequestDto
+        {
+            CustomerName = "Thandi", SelectedItemSKUs = new List<string> { "HD-001" }, TotalPrice = -5m
+        }));
 
     [Fact]
     public void CreateMenuItem_SkuWithSlash_Fails() =>
-        Assert.False(IsValid(new CreateMenuItemRequestDto("Hot Drinks", "HD/001", "Cappuccino", null, 35.5)));
+        Assert.False(IsValid(new CreateMenuItemRequestDto
+        {
+            Category = "Hot Drinks", Sku = "HD/001", Name = "Cappuccino", Price = 35.5
+        }));
 }
